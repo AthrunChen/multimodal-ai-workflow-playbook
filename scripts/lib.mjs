@@ -134,6 +134,7 @@ function pageHtml({ title, description, canonical, lang = "en", jsonLd, bodyHtml
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
+  <link rel="alternate" type="text/markdown" title="LLMs.txt" href="${prefix}/llms.txt">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
@@ -397,7 +398,32 @@ curl -s -X POST https://api.ainestracloud.com/v1/videos \\
   fs.writeFileSync(path.join(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   fs.writeFileSync(
     path.join(outDir, "llms.txt"),
-    `# Multimodal AI Workflow Playbook\n\n> Open-source bilingual engineering guide for AI Image, Async Video, Music, and 3D APIs.\n\n## Pages\n- [English Playbook](${SITE_URL}/)\n- [Chinese Playbook](${SITE_URL}/zh/)\n- [Image & Video Recipes](${SITE_URL}/video-and-image/)\n- [Music & 3D Pipelines](${SITE_URL}/music-and-3d/)\n- [GitHub Repo](${REPO_URL})\n- [Ainestra Cloud](${AINESTRA_HOME})\n`
+    [
+      "# Multimodal AI Workflow Playbook",
+      "",
+      "> Open-source bilingual engineering guide for AI Image (4K/8K), Async Video (Seedance/Veo/Kling/Wan), Music (Suno/FlowMusic), and 3D (Tripo/Hunyuan3D/Meshy) APIs.",
+      "",
+      "## Playbook Pages",
+      `- [English Playbook](${SITE_URL}/)`,
+      `- [Chinese Playbook](${SITE_URL}/zh/)`,
+      `- [Image & Video Recipes](${SITE_URL}/video-and-image/)`,
+      `- [Music & 3D Pipelines](${SITE_URL}/music-and-3d/)`,
+      `- [GitHub Repo](${REPO_URL})`,
+      "",
+      "## Canonical Ainestra Cloud Discovery Stack",
+      `- [Official LLMs.txt](https://ainestracloud.com/llms.txt)`,
+      `- [Full 31-Doc Knowledge Base (Single Markdown)](https://docs.ainestracloud.com/llms-full.txt)`,
+      `- [Autonomous Agent Setup Guide](https://ainestracloud.com/agents.md)`,
+      `- [MCP Server Discovery Manifest (JSON)](https://ainestracloud.com/.well-known/mcp.json) — \`npx -y github:AthrunChen/ainestra-multimodal-mcp\``,
+      `- [Agent Card (JSON)](https://ainestracloud.com/.well-known/agent-card.json)`,
+      `- [Ainestra Cloud](${AINESTRA_HOME})`,
+      `- [Get API Key](https://api.ainestracloud.com/home?utm_source=github&utm_medium=oss&utm_campaign=multimodal-playbook-llms)`,
+      "",
+      "## Sibling Playbooks",
+      "- [AI API Pricing & Coding Agent Handbook](https://athrunchen.github.io/ai-api-pricing-and-coding-agent-handbook/)",
+      "- [MCP & Agent Gateway Field Guide](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/)",
+      "",
+    ].join("\n")
   );
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 }
