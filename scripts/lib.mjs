@@ -238,12 +238,12 @@ export function renderSite(sanitized, outDir) {
       </div>
     </section>
 
-    <h2>Four Multimodal Lanes Under One API Key</h2>
+    <h2>Four Multimodal Lanes Under One API Key (2026-12 Frontier Models)</h2>
     <div class="grid">
-      <div class="card"><h3>1. Image Generation &amp; Edit</h3><p>Sync &amp; async OpenAI-compatible <code>/v1/images/generations</code>, <code>/v1/images/edits</code>, and Gemini native image routes. <a href="${AINESTRA_DOCS_IMAGES}">Image Docs →</a></p></div>
-      <div class="card"><h3>2. Async Video + Cost Quote</h3><p>Quote via <code>POST /v1/videos/estimate</code>, submit <code>POST /v1/videos</code>, and poll with capped backoff. <a href="${AINESTRA_DOCS_VIDEOS}">Video Docs →</a></p></div>
-      <div class="card"><h3>3. AI Music Generation</h3><p>Async vocal &amp; instrumental soundtrack synthesis for short-drama, games, and video editors. <a href="${AINESTRA_DOCS_MUSIC}">Music Docs →</a></p></div>
-      <div class="card"><h3>4. 3D Mesh Generation</h3><p>Text-to-3D and Image-to-3D GLB/mesh tasks integrated into Blender, Unity, and web viewers. <a href="${AINESTRA_DOCS_3D}">3D Docs →</a></p></div>
+      <div class="card"><h3>1. Image Generation &amp; Edit</h3><p><code>gpt-image-2.6-sunburst</code> · <code>gpt-image-2.6-flare</code> · <code>gemini-nano-banana-3</code> · <code>seedream-5.5</code> · <code>grok-imagine-2.0</code> via <code>/v1/images/generations</code>. <a href="${AINESTRA_DOCS_IMAGES}">Image Docs →</a></p></div>
+      <div class="card"><h3>2. Async Video + Cost Quote</h3><p><code>seedance-2.0-mini-720p</code> · <code>Veo-3.1-lite-1080P</code> · <code>kling-v3-pro</code> · <code>minimax-h3-O</code> via <code>/v1/videos/estimate</code> &amp; <code>/v1/videos</code>. <a href="${AINESTRA_DOCS_VIDEOS}">Video Docs →</a></p></div>
+      <div class="card"><h3>3. AI Music &amp; Vocal Stems</h3><p><code>suno-v6</code> · <code>suno-v6-wild</code> · <code>flowmusic-v1</code> · <code>minimax-music-2.6</code> for full tracks &amp; stems. <a href="${AINESTRA_DOCS_MUSIC}">Music Docs →</a></p></div>
+      <div class="card"><h3>4. 3D Mesh Generation</h3><p><code>tripo-h-v3.1-text-to-3d</code> · <code>tripo-p-p2-text-to-3d</code> · <code>hitem3d-v2-image-to-3d</code> · <code>trellis</code> GLB/FBX pipelines. <a href="${AINESTRA_DOCS_3D}">3D Docs →</a></p></div>
     </div>
 
     <h2>Recommended Async Video Backoff Schedule (Zero Timeout / Zero Duplicate Charge)</h2>
@@ -255,7 +255,7 @@ export function renderSite(sanitized, outDir) {
 
     <h2>Open-Source Multimodal Companions &amp; Live Ecosystem Integrations</h2>
     <div class="grid">
-      <div class="card"><h3>Glama Rated-A MCP (v1.2.0)</h3><p><a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp</code></a> exposes 10 MCP <code>2025-03-26</code> annotated tools (Video, Image, Music, 3D, zero-key pricing) and is also indexed on TensorBlock MCP Index.</p></div>
+      <div class="card"><h3>Official MCP Registry (5 Live) &amp; Glama A</h3><p>5 active servers live on <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen"><code>registry.modelcontextprotocol.io</code></a> &amp; Glama including <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.3.0</code> (Rated A)</a>, <code>hyperframes-ai-assets</code> &amp; <code>toonflow-media-bridge</code> with one-click <code>.mcpb</code> bundles.</p></div>
       <div class="card"><h3>Official Dify Marketplace</h3><p>Install <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> directly from Dify Marketplace to orchestrate multimodal prompts with retries and model failover.</p></div>
       <div class="card"><h3>DeepChat Native Support</h3><p>Merged into <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> as a built-in provider — select Ainestra Cloud with zero manual endpoint setup.</p></div>
     </div>
@@ -286,7 +286,7 @@ npx -y github:AthrunChen/toonflow-media-bridge</code></pre>
       <div class="card"><h3>1. 视频任务先估价再提交</h3><p>先调 <code>POST /v1/videos/estimate</code> 校验分辨率、画幅与预估费用，再 <code>POST /v1/videos</code> 提交并本地落盘 task_id，断网重启直接恢复轮询不重复扣费。</p></div>
       <div class="card"><h3>2. 生图双模式按需选择</h3><p>交互式预览走同步 <code>/v1/images/generations</code>；批量分镜出图走异步队列 + 本地 SHA-256 幂等缓存。</p></div>
       <div class="card"><h3>3. 音乐与 3D 资产统一归档</h3><p>按 <code>manifest.json</code> 绑定分镜提示词、分辨率、seed 与下载链接，便于二次重绘与剪辑软件（HyperFrames / ComfyUI）直读。</p></div>
-      <div class="card"><h3>4. ComfyUI、MCP 与官方市场生态直连</h3><p>ComfyUI 克隆 <code>AthrunChen/comfyui-ainestra-nodes</code>；Agent 直跑 Glama A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.2.0</code></a>；Dify 用户可直接在 <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a> 一键安装。</p></div>
+      <div class="card"><h3>4. 官方 MCP 注册表、ComfyUI 与 Dify 生态直连</h3><p>5 款 MCP 服务已全部上架 <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen">全球官方 MCP Registry</a> 与 Glama（含 A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.3.0</code></a>）；ComfyUI 克隆 <code>comfyui-ainestra-nodes</code>；Dify 用户在 <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a> 一键安装。</p></div>
     </div>
 
     <h2>编剧/分镜提示词模型公开实时报价（共 ${sanitized.model_count} 款）</h2>
@@ -339,7 +339,7 @@ curl -s -X POST https://api.ainestracloud.com/v1/videos \\
     <div class="grid">
       <div class="card"><h3>Deterministic Asset Manifests</h3><p>Record prompt hash, model ID, duration/format, task ID, and local downloaded path in JSON so interrupted batch renders resume cleanly without duplicate spend.</p></div>
       <div class="card"><h3>Multi-View Consistency for 3D</h3><p>Generate clean orthographic front/side concept art on neutral backgrounds before calling Image-to-3D for markedly cleaner topology and UV textures.</p></div>
-      <div class="card"><h3>Stem-Ready Music Prompts</h3><p>Specify BPM, instrumentation, mood progression, and loop boundary in structured prompts generated by <code>deepseek-v4-pro</code> or <code>claude-fable-5</code>.</p></div>
+      <div class="card"><h3>Stem-Ready Music Prompts</h3><p>Specify BPM, instrumentation, mood progression, and loop boundary in structured prompts generated by <code>claude-sonnet-5-6</code>, <code>gpt-6.3-astra</code>, or <code>deepseek-v4.1-flash</code> for <code>suno-v6</code>, <code>flowmusic-v1</code>, and <code>minimax-music-2.6</code>.</p></div>
     </div>
   `;
 
