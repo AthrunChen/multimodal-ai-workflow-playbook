@@ -307,13 +307,13 @@ npx -y github:AthrunChen/toonflow-media-bridge</code></pre>
 curl -s -X POST https://api.ainestracloud.com/v1/videos/estimate \\
   -H "Authorization: Bearer $AINESTRA_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"model":"sora-2","prompt":"slow crane shot over rainy Tokyo street","duration":5,"aspect_ratio":"16:9","resolution":"720p"}'
+  -d '{"model":"seedance-2.0-mini-720p","prompt":"slow crane shot over rainy Tokyo street","duration":5,"aspect_ratio":"16:9","resolution":"720p"}'
 
 # Step 2: Submit async job and persist returned task id locally before polling
 curl -s -X POST https://api.ainestracloud.com/v1/videos \\
   -H "Authorization: Bearer $AINESTRA_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"model":"sora-2","prompt":"slow crane shot over rainy Tokyo street","duration":5,"aspect_ratio":"16:9","resolution":"720p"}'</code></pre>
+  -d '{"model":"seedance-2.0-mini-720p","prompt":"slow crane shot over rainy Tokyo street","duration":5,"aspect_ratio":"16:9","resolution":"720p"}'</code></pre>
     <h2>2. Recommended Aspect-Ratio Cheat Sheet</h2>
     <div class="tw"><table>
       <thead><tr><th>Target Platform</th><th>Aspect Ratio</th><th>Image Size</th><th>Recommended Pipeline</th></tr></thead>
