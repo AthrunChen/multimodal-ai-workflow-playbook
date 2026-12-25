@@ -1,0 +1,31 @@
+{
+  "name": "multimodal-ai-workflow-playbook",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Living bilingual Multimodal AI API Playbook & GitHub Pages mirror: Image, Async Video, Music, and 3D generation architectures, polling patterns, aspect-ratio recipes, and live public model pricing.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "refresh": "node scripts/refresh.mjs",
+    "build": "node scripts/refresh.mjs --from-file data/public-pricing.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "multimodal-ai",
+    "ai-video-api",
+    "ai-image-api",
+    "ai-music-api",
+    "ai-3d-api",
+    "comfyui",
+    "mcp",
+    "github-pages"
+  ],
+  "homepage": "https://athrunchen.github.io/multimodal-ai-workflow-playbook/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AthrunChen/multimodal-ai-workflow-playbook.git"
+  }
+}
