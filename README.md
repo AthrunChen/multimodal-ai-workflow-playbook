@@ -54,8 +54,16 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 | --- | :---: | :---: | --- |
 | YouTube / Landscape Film | `16:9` | `1536x1024` | [comfyui-ainestra-nodes](https://github.com/AthrunChen/comfyui-ainestra-nodes) · [hyperframes-ai-assets](https://github.com/AthrunChen/hyperframes-ai-assets) |
 | TikTok / Reels / Short Drama | `9:16` | `1024x1536` | [toonflow-media-bridge](https://github.com/AthrunChen/toonflow-media-bridge) · [storyboard-asset-kit](https://github.com/AthrunChen/storyboard-asset-kit) |
-| Editorial / Social Cover | `3:4` | `1024x1536` | [ainestra-multimodal-mcp](https://github.com/AthrunChen/ainestra-multimodal-mcp) |
+| Editorial / Social Cover | `3:4` | `1024x1536` | [ainestra-multimodal-mcp](https://github.com/AthrunChen/ainestra-multimodal-mcp) (`v1.2.0`, [Glama Rated A](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)) |
 | Avatar / 3D Concept | `1:1` | `1024x1024` | [ainestra-cli](https://github.com/AthrunChen/ainestra-cli) |
+
+---
+
+## Live Official Ecosystem Integrations
+
+- **[Glama Rated-A Multimodal MCP (`v1.2.0`)](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)** & **TensorBlock MCP Index**: 10 MCP `2025-03-26` annotated tools for Video, Image, Music, 3D & zero-key pricing (`npx -y github:AthrunChen/ainestra-multimodal-mcp`).
+- **[Official Dify Marketplace Plugin](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Install `athrunchen/ainestra` directly inside Dify for prompt-orchestration workflows with automatic retries and failover.
+- **[DeepChat Native Provider](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)**: Built-in Ainestra Cloud support merged into DeepChat desktop client.
 
 ---
 

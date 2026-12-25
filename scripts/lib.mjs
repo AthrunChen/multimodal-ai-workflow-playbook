@@ -253,7 +253,12 @@ export function renderSite(sanitized, outDir) {
     <p style="color:var(--muted)">Catalog updated: <code>${esc(sanitized.catalog_updated_at)}</code></p>
     ${modelTableHtml(sanitized, false)}
 
-    <h2>Open-Source Multimodal Companions (Zero-npm Ready)</h2>
+    <h2>Open-Source Multimodal Companions &amp; Live Ecosystem Integrations</h2>
+    <div class="grid">
+      <div class="card"><h3>Glama Rated-A MCP (v1.2.0)</h3><p><a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp</code></a> exposes 10 MCP <code>2025-03-26</code> annotated tools (Video, Image, Music, 3D, zero-key pricing) and is also indexed on TensorBlock MCP Index.</p></div>
+      <div class="card"><h3>Official Dify Marketplace</h3><p>Install <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> directly from Dify Marketplace to orchestrate multimodal prompts with retries and model failover.</p></div>
+      <div class="card"><h3>DeepChat Native Support</h3><p>Merged into <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> as a built-in provider — select Ainestra Cloud with zero manual endpoint setup.</p></div>
+    </div>
     <pre><code># ComfyUI Custom Nodes (5 nodes + 3 drag-and-drop workflows)
 git clone https://github.com/AthrunChen/comfyui-ainestra-nodes.git
 
@@ -281,7 +286,7 @@ npx -y github:AthrunChen/toonflow-media-bridge</code></pre>
       <div class="card"><h3>1. 视频任务先估价再提交</h3><p>先调 <code>POST /v1/videos/estimate</code> 校验分辨率、画幅与预估费用，再 <code>POST /v1/videos</code> 提交并本地落盘 task_id，断网重启直接恢复轮询不重复扣费。</p></div>
       <div class="card"><h3>2. 生图双模式按需选择</h3><p>交互式预览走同步 <code>/v1/images/generations</code>；批量分镜出图走异步队列 + 本地 SHA-256 幂等缓存。</p></div>
       <div class="card"><h3>3. 音乐与 3D 资产统一归档</h3><p>按 <code>manifest.json</code> 绑定分镜提示词、分辨率、seed 与下载链接，便于二次重绘与剪辑软件（HyperFrames / ComfyUI）直读。</p></div>
-      <div class="card"><h3>4. ComfyUI 与 MCP 无缝接入</h3><p>ComfyUI 克隆 <code>AthrunChen/comfyui-ainestra-nodes</code>；Agent 终端直跑 <code>npx -y github:AthrunChen/ainestra-multimodal-mcp</code>。</p></div>
+      <div class="card"><h3>4. ComfyUI、MCP 与官方市场生态直连</h3><p>ComfyUI 克隆 <code>AthrunChen/comfyui-ainestra-nodes</code>；Agent 直跑 Glama A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.2.0</code></a>；Dify 用户可直接在 <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a> 一键安装。</p></div>
     </div>
 
     <h2>编剧/分镜提示词模型公开实时报价（共 ${sanitized.model_count} 款）</h2>

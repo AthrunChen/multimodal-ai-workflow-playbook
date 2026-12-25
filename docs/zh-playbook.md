@@ -33,4 +33,5 @@
 3. **工具链开箱即用**：
    - ComfyUI 用户直接克隆 [`AthrunChen/comfyui-ainestra-nodes`](https://github.com/AthrunChen/comfyui-ainestra-nodes)；
    - AI 短剧创作者直跑 `npx -y github:AthrunChen/toonflow-media-bridge`；
-   - Agent 开发者接入 `npx -y github:AthrunChen/ainestra-multimodal-mcp`。
+   - Agent 开发者接入 `npx -y github:AthrunChen/ainestra-multimodal-mcp`（`v1.2.0`，[Glama 评分 A](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp) 且已收录 TensorBlock MCP Index）；
+   - Dify 与 DeepChat 用户可直接在 [Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 安装 `athrunchen/ainestra` 或在 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793) 原生供应商中直选 Ainestra Cloud。
