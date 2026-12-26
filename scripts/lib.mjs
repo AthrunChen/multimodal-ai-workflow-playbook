@@ -237,7 +237,7 @@ export function renderMarkdownTextCatalog(sanitized, lang = "en") {
     const g = m.gateway_cny_per_million;
     const rate = `¥${g.input ?? "—"} / ¥${g.output ?? "—"} / ¥${g.cache_read ?? "—"}`;
     const sav = m.savings_percent !== null ? `**${m.savings_percent.toFixed(1)}%**` : "—";
-    const proto = m.platform === "anthropic" ? "Anthropic / OpenAI" : "OpenAI Chat & Responses";
+    const proto = m.platform === "anthropic" ? "Anthropic /v1/messages" : "OpenAI Chat & Responses";
     return `| \`${m.name}\` | ${m.provider} | ${proto} | ${rate} | ${sav} |`;
   });
   const note = isZh
@@ -332,7 +332,7 @@ function modelTableHtml(sanitized, zh = false) {
       (m) => `<tr>
       <td><code>${esc(m.name)}</code></td>
       <td>${esc(m.provider)}</td>
-      <td>${esc(m.platform === "anthropic" ? "Anthropic / OpenAI" : "OpenAI Chat & Responses")}</td>
+      <td>${esc(m.platform === "anthropic" ? "Anthropic /v1/messages" : "OpenAI Chat & Responses")}</td>
       <td>¥${esc(m.gateway_cny_per_million.input ?? "—")} / ¥${esc(m.gateway_cny_per_million.output ?? "—")} / ¥${esc(m.gateway_cny_per_million.cache_read ?? "—")}</td>
       <td>${m.savings_percent !== null ? `${m.savings_percent.toFixed(1)}%` : "—"}</td>
     </tr>`
@@ -478,11 +478,11 @@ export function renderSite(sanitized, outDir, rawBenchmarks = null) {
 
     <h2>Open-Source Multimodal Companions &amp; Live Ecosystem Integrations</h2>
     <div class="grid">
-      <div class="card"><h3>5/5 Official MCP Registry &amp; Multi-Arch GHCR Docker</h3><p>5 active servers live on <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen"><code>registry.modelcontextprotocol.io</code></a>, Glama (<a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.3.0</code> Rated A</a>) &amp; public <code>amd64+arm64</code> GHCR containers (<code>docker run --rm -i ghcr.io/athrunchen/*:latest</code>), plus <code>hyperframes-ai-assets</code> live in <a href="https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets">Awesome Agent Skills</a>.</p></div>
-      <div class="card"><h3>Official Dify Marketplace</h3><p>Install <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> directly from Dify Marketplace to orchestrate multimodal prompts with retries and model failover.</p></div>
-      <div class="card"><h3>DeepChat Native Support</h3><p>Merged into <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> as a built-in provider — select Ainestra Cloud with zero manual endpoint setup.</p></div>
+      <div class="card"><h3>5/5 Official MCP Registry, ToolSDK &amp; GHCR Docker</h3><p>5 active servers live on <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen"><code>registry.modelcontextprotocol.io</code></a>, Glama (<a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.4.0</code> SSRF-hardened, Rated A</a>), <a href="https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480">ToolSDK MCP Registry (#2480/#2489)</a> &amp; public <code>amd64+arm64</code> GHCR containers, plus <code>hyperframes-ai-assets v1.2.0</code> in <a href="https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets">Awesome Agent Skills</a>.</p></div>
+      <div class="card"><h3>Official Dify &amp; Workflow Ecosystems</h3><p>Install <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> directly from Dify Marketplace, or import 1-click pipelines from <a href="https://github.com/AthrunChen/comfyui-ainestra-nodes">ComfyUI <code>v1.1.1</code></a> and <a href="https://github.com/AthrunChen/n8n-nodes-ainestra">n8n <code>v1.1.0</code></a>.</p></div>
+      <div class="card"><h3>16 Official Upstream Merges</h3><p>Merged upstream in <a href="https://github.com/ultraworkers/claw-code/pull/4120">Claw Code (194K★)</a>, <a href="https://github.com/danielmiessler/Fabric/pull/2497">Fabric (45K★)</a>, <a href="https://github.com/modelscope/FunClip/pull/281">ModelScope FunClip (6.7K★)</a>, and <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a>.</p></div>
     </div>
-    <pre><code># ComfyUI Custom Nodes v1.1.0 (7 nodes: LLM+429 failover, Image, Video, Music, 3D + 5 drag-and-drop workflows)
+    <pre><code># ComfyUI Custom Nodes v1.1.1 (7 nodes: LLM+429 failover, Image, Video, Music, 3D + 5 drag-and-drop workflows)
 git clone https://github.com/AthrunChen/comfyui-ainestra-nodes.git
 
 # MCP Server for Image / Video / Music / 3D (Multi-Arch GHCR Docker or npx)
@@ -510,7 +510,7 @@ npx -y github:AthrunChen/toonflow-media-bridge</code></pre>
       <div class="card"><h3>1. 视频任务先估价再提交</h3><p>先调 <code>POST /v1/videos/estimate</code> 校验分辨率、画幅与预估费用，再 <code>POST /v1/videos</code> 提交并本地落盘 task_id，断网重启直接恢复轮询不重复扣费。</p></div>
       <div class="card"><h3>2. 生图双模式按需选择</h3><p>交互式预览走同步 <code>/v1/images/generations</code>；批量分镜出图走异步队列 + 本地 SHA-256 幂等缓存。</p></div>
       <div class="card"><h3>3. 音乐与 3D 资产统一归档</h3><p>按 <code>manifest.json</code> 绑定分镜提示词、分辨率、seed 与下载链接，便于二次重绘与剪辑软件（HyperFrames / ComfyUI）直读。</p></div>
-      <div class="card"><h3>4. 5/5 多架构容器、官方 MCP 注册表与 8 项官方合入</h3><p>5 款 MCP 服务已全线覆盖 <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen">全球官方 MCP Registry</a>、Glama（含 A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp</code></a>）及多架构 <code>ghcr.io</code> 公开容器；同步上架 <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a>、<a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> 与 <a href="https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets">Awesome Agent Skills</a>。</p></div>
+      <div class="card"><h3>4. 5/5 多架构容器、官方 MCP 注册表与 16 项官方合入</h3><p>5 款 MCP 服务已全线覆盖 <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen">全球官方 MCP Registry</a>、Glama（含安全加固 A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.4.0</code></a>）、<a href="https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480">ToolSDK MCP Registry</a> 及多架构 <code>ghcr.io</code> 公开容器；并已合入 <a href="https://github.com/ultraworkers/claw-code/pull/4120">Claw Code</a>、<a href="https://github.com/danielmiessler/Fabric/pull/2497">Fabric</a>、<a href="https://github.com/modelscope/FunClip/pull/281">阿里魔搭 FunClip</a>、<a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a> 与 <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a>。</p></div>
     </div>
 
     <h2>编剧/分镜提示词模型公开实时报价（共 ${sanitized.model_count} 款）</h2>

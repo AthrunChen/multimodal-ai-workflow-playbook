@@ -14,12 +14,12 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 <!-- LIVE_PRICING_START -->
 
-> Public catalog updated: `2026-12-26T07:46:46.902388287Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 orchestration models).
+> Public catalog updated: `2026-12-26T07:56:05.931925447Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 orchestration models).
 
 | Prompt / Storyboard Model | Vendor | Protocol | Public Gateway (CNY/1M In/Out/Cache) | Savings |
 | --- | --- | --- | :---: | :---: |
-| `claude-fable-5` | Anthropic | Anthropic / OpenAI | ¥14 / ¥70 / ¥1.4 | **80.6%** |
-| `claude-opus-4-8` | Anthropic | Anthropic / OpenAI | ¥2 / ¥10 / ¥0.2 | **94.4%** |
+| `claude-fable-5` | Anthropic | Anthropic /v1/messages | ¥14 / ¥70 / ¥1.4 | **80.6%** |
+| `claude-opus-4-8` | Anthropic | Anthropic /v1/messages | ¥2 / ¥10 / ¥0.2 | **94.4%** |
 | `deepseek-v4-pro` | OpenAI | OpenAI Chat & Responses | ¥0.26 / ¥0.79 / ¥0.01 | **97.2%** |
 | `glm-5.2` | OpenAI | OpenAI Chat & Responses | ¥0.27 / ¥0.86 / ¥0.05 | **97.3%** |
 | `gpt-5.6-luna` | OpenAI | OpenAI Chat & Responses | ¥0.04 / ¥0.24 / ¥0 | **97.2%** |
@@ -35,19 +35,19 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Measured (UTC): `2026-12-26T09:39:43.031Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
+> Measured (UTC): `2026-12-26T22:39:34.755Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
 
 ### Live 7-Endpoint Multimodal Route Verification (Zero-Auth Reproducible)
 
 | Multimodal Lane | Method & Endpoint | Expected | Observed | Median RTT | Result |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 864 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 409 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 399 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 404 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 398 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 389 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 372 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 606 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 293 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 296 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 288 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 290 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 288 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 277 ms | **PASS** |
 
 ### 10-Episode Short-Drama Storyboard Orchestration Cost (5M Input + 1M Output + 20M Cached Bible)
 
@@ -91,15 +91,15 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 | --- | :---: | :---: | --- |
 | YouTube / Landscape Film | `16:9` | `1536x1024` | [comfyui-ainestra-nodes](https://github.com/AthrunChen/comfyui-ainestra-nodes) · [hyperframes-ai-assets](https://github.com/AthrunChen/hyperframes-ai-assets) |
 | TikTok / Reels / Short Drama | `9:16` | `1024x1536` | [toonflow-media-bridge](https://github.com/AthrunChen/toonflow-media-bridge) · [storyboard-asset-kit](https://github.com/AthrunChen/storyboard-asset-kit) |
-| Editorial / Social Cover | `3:4` | `1024x1536` | [ainestra-multimodal-mcp](https://github.com/AthrunChen/ainestra-multimodal-mcp) (`v1.3.0`, [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) & [Glama Rated A](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)) |
+| Editorial / Social Cover | `3:4` | `1024x1536` | [ainestra-multimodal-mcp](https://github.com/AthrunChen/ainestra-multimodal-mcp) (`v1.4.0`, [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) & [Glama Rated A](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)) |
 | Avatar / 3D Concept | `1:1` | `1024x1024` | [ainestra-cli](https://github.com/AthrunChen/ainestra-cli) |
 
 ---
 
-## Live Official Ecosystem Integrations
+## Live Official Ecosystem Integrations (16 Official Upstream Merges)
 
-- **[Official Global MCP Registry (5 Live)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + [5/5 Glama](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp) + 5/5 Multi-Arch GHCR Docker Images**: `ainestra-multimodal-mcp v1.3.0` (Rated A, 10 tools), `hyperframes-ai-assets` (listed on [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets)), `toonflow-media-bridge`, `prompt-cache-radar` & `mcp-tool-token-budget` — runnable via `npx`, `.mcpb`, or `docker run --rm -i ghcr.io/athrunchen/<repo>:latest`.
-- **[Official Dify Marketplace Plugin](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** & **8 Official Upstream Merges**: Install `athrunchen/ainestra` inside Dify, select Ainestra Cloud natively in [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), or browse live listings on [TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-athrunchen-ainestra-multimodal-mcp-dd400d14) & [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/).
+- **[Official Global MCP Registry (5 Live)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + [ToolSDK MCP Registry (`#2480`/`#2489`)](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480) + 5/5 Multi-Arch GHCR Docker**: `ainestra-multimodal-mcp v1.4.0` (SSRF-hardened, Rated A, 10 tools), `hyperframes-ai-assets v1.2.0` (listed on [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets)), `toonflow-media-bridge`, `prompt-cache-radar` & `mcp-tool-token-budget` — runnable via `npx`, `.mcpb`, or `docker run --rm -i ghcr.io/athrunchen/<repo>:latest`.
+- **Native Upstream Integrations & Workflow Marketplaces**: Merged upstream in [Claw Code (194K★)](https://github.com/ultraworkers/claw-code/pull/4120), [Fabric (45K★)](https://github.com/danielmiessler/Fabric/pull/2497), [ModelScope FunClip (6.7K★)](https://github.com/modelscope/FunClip/pull/281), [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), and [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra) — plus 1-click pipelines in [ComfyUI `v1.1.1`](https://github.com/AthrunChen/comfyui-ainestra-nodes) and [n8n `v1.1.0`](https://github.com/AthrunChen/n8n-nodes-ainestra).
 
 ---
 
