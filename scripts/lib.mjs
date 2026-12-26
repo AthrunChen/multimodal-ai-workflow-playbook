@@ -255,14 +255,15 @@ export function renderSite(sanitized, outDir) {
 
     <h2>Open-Source Multimodal Companions &amp; Live Ecosystem Integrations</h2>
     <div class="grid">
-      <div class="card"><h3>Official MCP Registry (5 Live) &amp; Glama A</h3><p>5 active servers live on <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen"><code>registry.modelcontextprotocol.io</code></a> &amp; Glama including <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.3.0</code> (Rated A)</a>, <code>hyperframes-ai-assets</code> &amp; <code>toonflow-media-bridge</code> with one-click <code>.mcpb</code> bundles.</p></div>
+      <div class="card"><h3>5/5 Official MCP Registry &amp; Multi-Arch GHCR Docker</h3><p>5 active servers live on <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen"><code>registry.modelcontextprotocol.io</code></a>, Glama (<a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.3.0</code> Rated A</a>) &amp; public <code>amd64+arm64</code> GHCR containers (<code>docker run --rm -i ghcr.io/athrunchen/*:latest</code>), plus <code>hyperframes-ai-assets</code> live in <a href="https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets">Awesome Agent Skills</a>.</p></div>
       <div class="card"><h3>Official Dify Marketplace</h3><p>Install <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> directly from Dify Marketplace to orchestrate multimodal prompts with retries and model failover.</p></div>
       <div class="card"><h3>DeepChat Native Support</h3><p>Merged into <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> as a built-in provider — select Ainestra Cloud with zero manual endpoint setup.</p></div>
     </div>
     <pre><code># ComfyUI Custom Nodes (5 nodes + 3 drag-and-drop workflows)
 git clone https://github.com/AthrunChen/comfyui-ainestra-nodes.git
 
-# MCP Server for Image / Video / Music / 3D inside Claude Code &amp; Cursor
+# MCP Server for Image / Video / Music / 3D (Multi-Arch GHCR Docker or npx)
+docker run --rm -i -e AINESTRA_API_KEY="sk-your-key" ghcr.io/athrunchen/ainestra-multimodal-mcp:latest
 npx -y github:AthrunChen/ainestra-multimodal-mcp
 
 # Short-drama character-consistent storyboard &amp; video bridge
@@ -286,7 +287,7 @@ npx -y github:AthrunChen/toonflow-media-bridge</code></pre>
       <div class="card"><h3>1. 视频任务先估价再提交</h3><p>先调 <code>POST /v1/videos/estimate</code> 校验分辨率、画幅与预估费用，再 <code>POST /v1/videos</code> 提交并本地落盘 task_id，断网重启直接恢复轮询不重复扣费。</p></div>
       <div class="card"><h3>2. 生图双模式按需选择</h3><p>交互式预览走同步 <code>/v1/images/generations</code>；批量分镜出图走异步队列 + 本地 SHA-256 幂等缓存。</p></div>
       <div class="card"><h3>3. 音乐与 3D 资产统一归档</h3><p>按 <code>manifest.json</code> 绑定分镜提示词、分辨率、seed 与下载链接，便于二次重绘与剪辑软件（HyperFrames / ComfyUI）直读。</p></div>
-      <div class="card"><h3>4. 官方 MCP 注册表、ComfyUI 与 Dify 生态直连</h3><p>5 款 MCP 服务已全部上架 <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen">全球官方 MCP Registry</a> 与 Glama（含 A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp v1.3.0</code></a>）；ComfyUI 克隆 <code>comfyui-ainestra-nodes</code>；Dify 用户在 <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a> 一键安装。</p></div>
+      <div class="card"><h3>4. 5/5 多架构容器、官方 MCP 注册表与 8 项官方合入</h3><p>5 款 MCP 服务已全线覆盖 <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen">全球官方 MCP Registry</a>、Glama（含 A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp</code></a>）及多架构 <code>ghcr.io</code> 公开容器；同步上架 <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a>、<a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> 与 <a href="https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets">Awesome Agent Skills</a>。</p></div>
     </div>
 
     <h2>编剧/分镜提示词模型公开实时报价（共 ${sanitized.model_count} 款）</h2>

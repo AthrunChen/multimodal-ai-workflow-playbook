@@ -61,9 +61,8 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 ## Live Official Ecosystem Integrations
 
-- **[Official Global MCP Registry (5 Live Active Servers)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen)** & **[Glama MCP Directory (5/5 Indexed)](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)**: `ainestra-multimodal-mcp v1.3.0` (Rated A, 10 tools), `hyperframes-ai-assets`, `toonflow-media-bridge`, `prompt-cache-radar` & `mcp-tool-token-budget` — all with MCP `2025-03-26` annotations & SHA-256 `.mcpb` bundles.
-- **[Official Dify Marketplace Plugin](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Install `athrunchen/ainestra` directly inside Dify for prompt-orchestration workflows with automatic retries and failover.
-- **[DeepChat Native Provider](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)**: Built-in Ainestra Cloud support merged into DeepChat desktop client.
+- **[Official Global MCP Registry (5 Live)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + [5/5 Glama](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp) + 5/5 Multi-Arch GHCR Docker Images**: `ainestra-multimodal-mcp v1.3.0` (Rated A, 10 tools), `hyperframes-ai-assets` (listed on [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets)), `toonflow-media-bridge`, `prompt-cache-radar` & `mcp-tool-token-budget` — runnable via `npx`, `.mcpb`, or `docker run --rm -i ghcr.io/athrunchen/<repo>:latest`.
+- **[Official Dify Marketplace Plugin](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** & **8 Official Upstream Merges**: Install `athrunchen/ainestra` inside Dify, select Ainestra Cloud natively in [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), or browse live listings on [TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-athrunchen-ainestra-multimodal-mcp-dd400d14) & [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/).
 
 ---
 

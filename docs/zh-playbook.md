@@ -33,5 +33,5 @@
 3. **工具链开箱即用**：
    - ComfyUI 用户直接克隆 [`AthrunChen/comfyui-ainestra-nodes`](https://github.com/AthrunChen/comfyui-ainestra-nodes)；
    - AI 短剧创作者直跑 `npx -y github:AthrunChen/toonflow-media-bridge`；
-   - Agent 开发者直连 [全球官方 MCP Registry（5 项在架服务）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) 与 [Glama A 级 `ainestra-multimodal-mcp v1.3.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)（附 `.mcpb` 一键扩展包）；
-   - Dify 与 DeepChat 用户可直接在 [Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 安装 `athrunchen/ainestra` 或在 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793) 原生供应商中直选 Ainestra Cloud。
+   - Agent 开发者直连 [全球官方 MCP Registry（5 项在架）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen)、[Glama A 级 `ainestra-multimodal-mcp v1.3.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp) 或一行容器直跑 `docker run --rm -i ghcr.io/athrunchen/ainestra-multimodal-mcp:latest`（5/5 多架构 GHCR 镜像全覆盖）；
+   - Dify、DeepChat 与精选目录（8 项官方合入）：在 [Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 安装 `athrunchen/ainestra`，在 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793) 直选原生供应商，或在 [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets) 安装 `HyperFrames AI Assets` 技能。
