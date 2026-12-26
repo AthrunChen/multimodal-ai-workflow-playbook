@@ -1,0 +1,156 @@
+{
+  "schema_version": 2,
+  "measured_at_utc": "2026-12-26T09:39:43.031Z",
+  "catalog_updated_at": "2026-12-26T07:46:46.902388287Z",
+  "methodology": {
+    "route_probes": "Zero-credential HTTPS probes (2 samples each) verifying live edge reachability and native auth gates across Image, Async Video Estimate, Async Video Submit, Async Music, and Async 3D endpoints.",
+    "storyboard_orchestration_workload": "Deterministic LLM orchestration cost benchmark for a 10-episode short-drama production pipeline (5M uncached input + 1M output + 20M cached character-bible prompt reads)."
+  },
+  "probes_passed": 7,
+  "probes_total": 7,
+  "multimodal_probes": [
+    {
+      "id": "gateway_health",
+      "lane": "Edge Health",
+      "method": "GET",
+      "endpoint": "/health",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 864,
+      "note": "Unauthenticated edge TLS health check"
+    },
+    {
+      "id": "public_pricing",
+      "lane": "Public Pricing JSON",
+      "method": "GET",
+      "endpoint": "/api/v1/pricing/public",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 409,
+      "note": "Live public pricing catalog feed"
+    },
+    {
+      "id": "image_generations",
+      "lane": "Image Generation",
+      "method": "POST",
+      "endpoint": "/v1/images/generations",
+      "expected_status": 401,
+      "observed_status": 401,
+      "pass": true,
+      "median_ms": 399,
+      "note": "OpenAI-compatible Image API route verified (401 without key)"
+    },
+    {
+      "id": "video_estimate",
+      "lane": "Async Video Estimate",
+      "method": "POST",
+      "endpoint": "/v1/videos/estimate",
+      "expected_status": 401,
+      "observed_status": 401,
+      "pass": true,
+      "median_ms": 404,
+      "note": "Pre-flight video cost quote route verified (401 without key)"
+    },
+    {
+      "id": "video_submit",
+      "lane": "Async Video Submit",
+      "method": "POST",
+      "endpoint": "/v1/videos",
+      "expected_status": 401,
+      "observed_status": 401,
+      "pass": true,
+      "median_ms": 398,
+      "note": "Async video job submission route verified (401 without key)"
+    },
+    {
+      "id": "music_generations",
+      "lane": "Async Music (Suno/FlowMusic)",
+      "method": "POST",
+      "endpoint": "/v1/music/generations",
+      "expected_status": 401,
+      "observed_status": 401,
+      "pass": true,
+      "median_ms": 389,
+      "note": "Async music generation route verified (401 without key)"
+    },
+    {
+      "id": "threed_generations",
+      "lane": "Async 3D Mesh (Tripo/Hitem3D)",
+      "method": "POST",
+      "endpoint": "/v1/3d/generations",
+      "expected_status": 401,
+      "observed_status": 401,
+      "pass": true,
+      "median_ms": 372,
+      "note": "Async 3D mesh generation route verified (401 without key)"
+    }
+  ],
+  "storyboard_cost_matrix": [
+    {
+      "name": "claude-fable-5",
+      "provider": "Anthropic",
+      "without_cache_cny": 420,
+      "with_cache_cny": 168,
+      "cache_savings_pct": 60,
+      "vs_official_savings_pct": 80.56
+    },
+    {
+      "name": "claude-opus-4-8",
+      "provider": "Anthropic",
+      "without_cache_cny": 60,
+      "with_cache_cny": 24,
+      "cache_savings_pct": 60,
+      "vs_official_savings_pct": 94.44
+    },
+    {
+      "name": "deepseek-v4-pro",
+      "provider": "OpenAI",
+      "without_cache_cny": 7.29,
+      "with_cache_cny": 2.29,
+      "cache_savings_pct": 68.59,
+      "vs_official_savings_pct": 97.22
+    },
+    {
+      "name": "glm-5.2",
+      "provider": "OpenAI",
+      "without_cache_cny": 7.61,
+      "with_cache_cny": 3.21,
+      "cache_savings_pct": 57.82,
+      "vs_official_savings_pct": 97.28
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "provider": "OpenAI",
+      "without_cache_cny": 1.24,
+      "with_cache_cny": 0.44,
+      "cache_savings_pct": 64.52,
+      "vs_official_savings_pct": 97.22
+    },
+    {
+      "name": "gpt-5.6-sol",
+      "provider": "OpenAI",
+      "without_cache_cny": 15.5,
+      "with_cache_cny": 6.5,
+      "cache_savings_pct": 58.06,
+      "vs_official_savings_pct": 98.61
+    },
+    {
+      "name": "gpt-5.6-terra",
+      "provider": "OpenAI",
+      "without_cache_cny": 6.2,
+      "with_cache_cny": 2.6,
+      "cache_savings_pct": 58.06,
+      "vs_official_savings_pct": 98.61
+    },
+    {
+      "name": "kimi-k3",
+      "provider": "OpenAI",
+      "without_cache_cny": 16.2,
+      "with_cache_cny": 6.4,
+      "cache_savings_pct": 60.49,
+      "vs_official_savings_pct": 97.5
+    }
+  ]
+}

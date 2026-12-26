@@ -14,7 +14,7 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 <!-- LIVE_PRICING_START -->
 
-> Public catalog updated: `2026-12-24T16:06:46.922126754Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 orchestration models).
+> Public catalog updated: `2026-12-26T07:46:46.902388287Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 orchestration models).
 
 | Prompt / Storyboard Model | Vendor | Protocol | Public Gateway (CNY/1M In/Out/Cache) | Savings |
 | --- | --- | --- | :---: | :---: |
@@ -28,6 +28,43 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 | `kimi-k3` | OpenAI | OpenAI Chat & Responses | ¥0.54 / ¥2.7 / ¥0.05 | **97.5%** |
 
 <!-- LIVE_PRICING_END -->
+
+---
+
+## Live Multimodal Route & Storyboard Cost Benchmarks
+
+<!-- LIVE_BENCHMARKS_START -->
+
+> Measured (UTC): `2026-12-26T09:39:43.031Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
+
+### Live 7-Endpoint Multimodal Route Verification (Zero-Auth Reproducible)
+
+| Multimodal Lane | Method & Endpoint | Expected | Observed | Median RTT | Result |
+| --- | --- | :---: | :---: | :---: | :---: |
+| **Edge Health** | `GET /health` | `200` | `200` | 864 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 409 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 399 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 404 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 398 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 389 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 372 ms | **PASS** |
+
+### 10-Episode Short-Drama Storyboard Orchestration Cost (5M Input + 1M Output + 20M Cached Bible)
+
+| Storyboard LLM | No-Cache Cost (CNY) | With Prompt Cache (CNY) | Cache Savings | Savings vs Official |
+| --- | :---: | :---: | :---: | :---: |
+| `claude-fable-5` | ¥420 | **¥168** | **-60%** | **80.56%** |
+| `claude-opus-4-8` | ¥60 | **¥24** | **-60%** | **94.44%** |
+| `deepseek-v4-pro` | ¥7.29 | **¥2.29** | **-68.59%** | **97.22%** |
+| `glm-5.2` | ¥7.61 | **¥3.21** | **-57.82%** | **97.28%** |
+| `gpt-5.6-luna` | ¥1.24 | **¥0.44** | **-64.52%** | **97.22%** |
+| `gpt-5.6-sol` | ¥15.5 | **¥6.5** | **-58.06%** | **98.61%** |
+| `gpt-5.6-terra` | ¥6.2 | **¥2.6** | **-58.06%** | **98.61%** |
+| `kimi-k3` | ¥16.2 | **¥6.4** | **-60.49%** | **97.5%** |
+
+<!-- LIVE_BENCHMARKS_END -->
+
+> Live Benchmark Page: [benchmarks/](https://athrunchen.github.io/multimodal-ai-workflow-playbook/benchmarks/) · Machine-readable JSON: [live-benchmarks.json](https://athrunchen.github.io/multimodal-ai-workflow-playbook/data/live-benchmarks.json)
 
 ---
 

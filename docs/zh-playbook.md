@@ -9,7 +9,7 @@
 
 <!-- LIVE_PRICING_START -->
 
-> 公开目录更新时间：`2026-12-24T16:06:46.922126754Z`（数据来自无鉴权接口 `https://api.ainestracloud.com/api/v1/pricing/public`，共 8 款核心编排模型）。
+> 公开目录更新时间：`2026-12-26T07:46:46.902388287Z`（数据来自无鉴权接口 `https://api.ainestracloud.com/api/v1/pricing/public`，共 8 款核心编排模型）。
 
 | 规划/编剧模型 | 厂商 | 协议 | 公开网关价 (CNY/1M 进/出/缓读) | 相对官价节省 |
 | --- | --- | --- | :---: | :---: |
@@ -23,6 +23,43 @@
 | `kimi-k3` | OpenAI | OpenAI Chat & Responses | ¥0.54 / ¥2.7 / ¥0.05 | **97.5%** |
 
 <!-- LIVE_PRICING_END -->
+
+---
+
+## 一（续）、多模态 7 端点路由与短剧编排缓存成本实测
+
+<!-- LIVE_BENCHMARKS_START -->
+
+> 实测时间（UTC）：`2026-12-26T09:39:43.031Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
+
+### 多模态 7 端点实时路由验证（零凭据可复现）
+
+| 模态通道 | 方法与路径 | 预期 | 实测 | 中位 RTT | 结果 |
+| --- | --- | :---: | :---: | :---: | :---: |
+| **Edge Health** | `GET /health` | `200` | `200` | 864 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 409 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 399 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 404 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 398 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 389 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 372 ms | **PASS** |
+
+### 10 集短剧分镜编排成本基准（5M 新输入 + 1M 输出 + 20M 角色圣经缓存读）
+
+| 编剧/分镜模型 | 无缓存成本 (CNY) | 开启 Prompt Cache (CNY) | 缓存额外节省 | 相对官价节省 |
+| --- | :---: | :---: | :---: | :---: |
+| `claude-fable-5` | ¥420 | **¥168** | **-60%** | **80.56%** |
+| `claude-opus-4-8` | ¥60 | **¥24** | **-60%** | **94.44%** |
+| `deepseek-v4-pro` | ¥7.29 | **¥2.29** | **-68.59%** | **97.22%** |
+| `glm-5.2` | ¥7.61 | **¥3.21** | **-57.82%** | **97.28%** |
+| `gpt-5.6-luna` | ¥1.24 | **¥0.44** | **-64.52%** | **97.22%** |
+| `gpt-5.6-sol` | ¥15.5 | **¥6.5** | **-58.06%** | **98.61%** |
+| `gpt-5.6-terra` | ¥6.2 | **¥2.6** | **-58.06%** | **98.61%** |
+| `kimi-k3` | ¥16.2 | **¥6.4** | **-60.49%** | **97.5%** |
+
+<!-- LIVE_BENCHMARKS_END -->
+
+> 在线基准页：[Live Benchmarks](https://athrunchen.github.io/multimodal-ai-workflow-playbook/benchmarks/) · 机器可读 JSON：[live-benchmarks.json](https://athrunchen.github.io/multimodal-ai-workflow-playbook/data/live-benchmarks.json)
 
 ---
 

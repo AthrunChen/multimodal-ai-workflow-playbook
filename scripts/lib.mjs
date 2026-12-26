@@ -11,6 +11,72 @@ export const AINESTRA_DOCS_VIDEOS = `https://docs.ainestracloud.com/videos/overv
 export const AINESTRA_DOCS_MUSIC = `https://docs.ainestracloud.com/music/overview/${UTM}`;
 export const AINESTRA_DOCS_3D = `https://docs.ainestracloud.com/threed/overview/${UTM}`;
 
+export const MULTIMODAL_PROBE_SPECS = [
+  {
+    id: "gateway_health",
+    lane: "Edge Health",
+    method: "GET",
+    endpoint: "/health",
+    url: "https://api.ainestracloud.com/health",
+    expected_status: 200,
+    note: "Unauthenticated edge TLS health check",
+  },
+  {
+    id: "public_pricing",
+    lane: "Public Pricing JSON",
+    method: "GET",
+    endpoint: "/api/v1/pricing/public",
+    url: "https://api.ainestracloud.com/api/v1/pricing/public",
+    expected_status: 200,
+    note: "Live public pricing catalog feed",
+  },
+  {
+    id: "image_generations",
+    lane: "Image Generation",
+    method: "POST",
+    endpoint: "/v1/images/generations",
+    url: "https://api.ainestracloud.com/v1/images/generations",
+    expected_status: 401,
+    note: "OpenAI-compatible Image API route verified (401 without key)",
+  },
+  {
+    id: "video_estimate",
+    lane: "Async Video Estimate",
+    method: "POST",
+    endpoint: "/v1/videos/estimate",
+    url: "https://api.ainestracloud.com/v1/videos/estimate",
+    expected_status: 401,
+    note: "Pre-flight video cost quote route verified (401 without key)",
+  },
+  {
+    id: "video_submit",
+    lane: "Async Video Submit",
+    method: "POST",
+    endpoint: "/v1/videos",
+    url: "https://api.ainestracloud.com/v1/videos",
+    expected_status: 401,
+    note: "Async video job submission route verified (401 without key)",
+  },
+  {
+    id: "music_generations",
+    lane: "Async Music (Suno/FlowMusic)",
+    method: "POST",
+    endpoint: "/v1/music/generations",
+    url: "https://api.ainestracloud.com/v1/music/generations",
+    expected_status: 401,
+    note: "Async music generation route verified (401 without key)",
+  },
+  {
+    id: "threed_generations",
+    lane: "Async 3D Mesh (Tripo/Hitem3D)",
+    method: "POST",
+    endpoint: "/v1/3d/generations",
+    url: "https://api.ainestracloud.com/v1/3d/generations",
+    expected_status: 401,
+    note: "Async 3D mesh generation route verified (401 without key)",
+  },
+];
+
 function round2(n) {
   const v = Number(n);
   return Number.isFinite(v) ? Math.round(v * 100) / 100 : null;
@@ -69,6 +135,97 @@ export function computePollingSchedule({ initialDelaySec = 4, factor = 1.6, maxD
     delay = Math.min(maxDelaySec, delay * factor);
   }
   return schedule;
+}
+
+/**
+ * Estimates storyboard/script LLM orchestration spend for a 10-episode short-drama
+ * production batch (5M uncached input + 1M output + 20M cached character-bible reads).
+ */
+export function computeStoryboardCostMatrix(sanitized, { uncachedInputM = 5, outputM = 1, cacheReadM = 20 } = {}) {
+  return (sanitized.models || []).map((m) => {
+    const g = m.gateway_cny_per_million || {};
+    const gwCache = g.cache_read ?? g.input ?? 0;
+    const withoutCache = round2((g.input || 0) * (uncachedInputM + cacheReadM) + (g.output || 0) * outputM);
+    const withCache = round2((g.input || 0) * uncachedInputM + (g.output || 0) * outputM + gwCache * cacheReadM);
+    return {
+      name: m.name,
+      provider: m.provider,
+      without_cache_cny: withoutCache,
+      with_cache_cny: withCache,
+      cache_savings_pct: withoutCache > 0 ? round2((1 - withCache / withoutCache) * 100) : 0,
+      vs_official_savings_pct: m.savings_percent,
+    };
+  });
+}
+
+export function sanitizeBenchmarkReport(raw) {
+  const probes = Array.isArray(raw?.multimodal_probes)
+    ? raw.multimodal_probes.map((p) => ({
+        id: String(p.id || ""),
+        lane: String(p.lane || ""),
+        method: String(p.method || "GET").toUpperCase(),
+        endpoint: String(p.endpoint || ""),
+        expected_status: Number(p.expected_status || 0),
+        observed_status: Number(p.observed_status || 0),
+        pass: Boolean(p.pass),
+        median_ms: Number.isFinite(Number(p.median_ms)) ? Math.round(Number(p.median_ms)) : null,
+        note: String(p.note || ""),
+      }))
+    : [];
+  const matrix = Array.isArray(raw?.storyboard_cost_matrix) ? raw.storyboard_cost_matrix : [];
+  return {
+    schema_version: 2,
+    measured_at_utc: String(raw?.measured_at_utc || "unknown"),
+    catalog_updated_at: String(raw?.catalog_updated_at || "unknown"),
+    methodology: raw?.methodology || {},
+    probes_passed: probes.filter((p) => p.pass).length,
+    probes_total: probes.length,
+    multimodal_probes: probes,
+    storyboard_cost_matrix: matrix,
+  };
+}
+
+export function renderMarkdownBenchmarkSection(benchmarks, lang = "en") {
+  const isZh = lang === "zh";
+  const b = sanitizeBenchmarkReport(benchmarks);
+  const lines = [
+    isZh
+      ? `> 实测时间（UTC）：\`${b.measured_at_utc}\`｜多模态路由探活：**${b.probes_passed}/${b.probes_total} PASS**｜复现命令：\`npm run benchmark\`。`
+      : `> Measured (UTC): \`${b.measured_at_utc}\` · Live Multimodal Route Probes: **${b.probes_passed}/${b.probes_total} PASS** · Reproduce via \`npm run benchmark\`.`,
+    "",
+  ];
+  if (b.multimodal_probes.length > 0) {
+    lines.push(
+      isZh ? "### 多模态 7 端点实时路由验证（零凭据可复现）" : "### Live 7-Endpoint Multimodal Route Verification (Zero-Auth Reproducible)",
+      "",
+      isZh
+        ? "| 模态通道 | 方法与路径 | 预期 | 实测 | 中位 RTT | 结果 |"
+        : "| Multimodal Lane | Method & Endpoint | Expected | Observed | Median RTT | Result |",
+      "| --- | --- | :---: | :---: | :---: | :---: |",
+      ...b.multimodal_probes.map(
+        (p) =>
+          `| **${p.lane}** | \`${p.method} ${p.endpoint}\` | \`${p.expected_status}\` | \`${p.observed_status}\` | ${p.median_ms !== null ? `${p.median_ms} ms` : "—"} | **${p.pass ? "PASS" : "FAIL"}** |`
+      ),
+      ""
+    );
+  }
+  if (b.storyboard_cost_matrix.length > 0) {
+    lines.push(
+      isZh
+        ? "### 10 集短剧分镜编排成本基准（5M 新输入 + 1M 输出 + 20M 角色圣经缓存读）"
+        : "### 10-Episode Short-Drama Storyboard Orchestration Cost (5M Input + 1M Output + 20M Cached Bible)",
+      "",
+      isZh
+        ? "| 编剧/分镜模型 | 无缓存成本 (CNY) | 开启 Prompt Cache (CNY) | 缓存额外节省 | 相对官价节省 |"
+        : "| Storyboard LLM | No-Cache Cost (CNY) | With Prompt Cache (CNY) | Cache Savings | Savings vs Official |",
+      "| --- | :---: | :---: | :---: | :---: |",
+      ...b.storyboard_cost_matrix.map(
+        (r) =>
+          `| \`${r.name}\` | ¥${r.without_cache_cny} | **¥${r.with_cache_cny}** | **-${r.cache_savings_pct}%** | ${r.vs_official_savings_pct !== null ? `**${r.vs_official_savings_pct}%**` : "—"} |`
+      )
+    );
+  }
+  return lines.join("\n");
 }
 
 export function renderMarkdownTextCatalog(sanitized, lang = "en") {
@@ -148,6 +305,7 @@ function pageHtml({ title, description, canonical, lang = "en", jsonLd, bodyHtml
       <nav>
         <a href="${prefix}/">EN Home</a>
         <a href="${prefix}/zh/">中文指南</a>
+        <a href="${prefix}/benchmarks/">Live Benchmarks</a>
         <a href="${prefix}/video-and-image/">Image &amp; Video</a>
         <a href="${prefix}/music-and-3d/">Music &amp; 3D</a>
         <a href="${REPO_URL}">GitHub Repo</a>
@@ -192,10 +350,73 @@ function modelTableHtml(sanitized, zh = false) {
   </table></div>`;
 }
 
-export function renderSite(sanitized, outDir) {
+function benchmarkTablesHtml(benchmarks, zh = false) {
+  const b = sanitizeBenchmarkReport(benchmarks);
+  const probeRows = b.multimodal_probes
+    .map(
+      (p) => `<tr>
+      <td><strong>${esc(p.lane)}</strong></td>
+      <td><code>${esc(p.method)} ${esc(p.endpoint)}</code></td>
+      <td><code>${p.expected_status}</code></td>
+      <td><code>${p.observed_status}</code></td>
+      <td>${p.median_ms !== null ? `${p.median_ms} ms` : "—"}</td>
+      <td><strong style="color:var(--ok)">${p.pass ? "PASS" : "FAIL"}</strong></td>
+    </tr>`
+    )
+    .join("\n");
+
+  const costRows = b.storyboard_cost_matrix
+    .map(
+      (r) => `<tr>
+      <td><code>${esc(r.name)}</code></td>
+      <td>¥${r.without_cache_cny}</td>
+      <td><strong>¥${r.with_cache_cny}</strong></td>
+      <td><strong style="color:var(--ok)">-${r.cache_savings_pct}%</strong></td>
+      <td>${r.vs_official_savings_pct !== null ? `${r.vs_official_savings_pct}%` : "—"}</td>
+    </tr>`
+    )
+    .join("\n");
+
+  return `
+    ${
+      probeRows
+        ? `<h2>${zh ? "多模态 7 端点实时路由探活结果" : "Live 7-Endpoint Multimodal Route Probes"}</h2>
+    <p style="color:var(--muted)">${
+      zh
+        ? `实测时间（UTC）：<code>${esc(b.measured_at_utc)}</code> · 通过率：<strong>${b.probes_passed}/${b.probes_total}</strong> · 复现命令：<code>npm run benchmark</code>`
+        : `Measured (UTC): <code>${esc(b.measured_at_utc)}</code> · Result: <strong>${b.probes_passed}/${b.probes_total} PASS</strong> · Reproduce with <code>npm run benchmark</code>`
+    }</p>
+    <div class="tw"><table>
+      <thead><tr><th>${zh ? "模态通道" : "Lane"}</th><th>${zh ? "方法与路径" : "Endpoint"}</th><th>${zh ? "预期" : "Expected"}</th><th>${zh ? "实测" : "Observed"}</th><th>RTT</th><th>${zh ? "状态" : "Status"}</th></tr></thead>
+      <tbody>${probeRows}</tbody>
+    </table></div>`
+        : ""
+    }
+    <h2>${zh ? "10 集短剧分镜编排缓存成本基准" : "10-Episode Short-Drama Storyboard Cache Cost Benchmark"}</h2>
+    <div class="tw"><table>
+      <thead><tr><th>${zh ? "模型" : "Model"}</th><th>${zh ? "无缓存 (CNY)" : "No Cache (CNY)"}</th><th>${zh ? "开启缓存 (CNY)" : "With Cache (CNY)"}</th><th>${zh ? "缓存额外省" : "Cache Savings"}</th><th>${zh ? "相对官价省" : "vs Official"}</th></tr></thead>
+      <tbody>${costRows}</tbody>
+    </table></div>
+  `;
+}
+
+export function renderSite(sanitized, outDir, rawBenchmarks = null) {
+  const benchmarks = sanitizeBenchmarkReport(
+    rawBenchmarks || {
+      schema_version: 2,
+      measured_at_utc: sanitized.catalog_updated_at,
+      catalog_updated_at: sanitized.catalog_updated_at,
+      multimodal_probes: [],
+      storyboard_cost_matrix: computeStoryboardCostMatrix(sanitized),
+    }
+  );
   fs.mkdirSync(path.join(outDir, "zh"), { recursive: true });
+  fs.mkdirSync(path.join(outDir, "benchmarks"), { recursive: true });
   fs.mkdirSync(path.join(outDir, "video-and-image"), { recursive: true });
   fs.mkdirSync(path.join(outDir, "music-and-3d"), { recursive: true });
+  fs.mkdirSync(path.join(outDir, "data"), { recursive: true });
+  fs.writeFileSync(path.join(outDir, "data", "public-pricing.json"), `${JSON.stringify(sanitized, null, 2)}\n`);
+  fs.writeFileSync(path.join(outDir, "data", "live-benchmarks.json"), `${JSON.stringify(benchmarks, null, 2)}\n`);
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -232,6 +453,7 @@ export function renderSite(sanitized, outDir) {
       <p>Open-source engineering field guide for building reliable Text-to-Image, Storyboard-to-Video, AI Music, and 3D Asset pipelines behind a single API key—covering async job polling, pre-flight cost estimation, aspect-ratio normalization, ComfyUI nodes, and MCP tools.</p>
       <div class="cta">
         <a class="btn primary" href="${AINESTRA_HOME}">Get Unified Multimodal Key</a>
+        <a class="btn" href="./benchmarks/">Live Multimodal Benchmarks</a>
         <a class="btn" href="./video-and-image/">Image &amp; Video Recipes</a>
         <a class="btn" href="./music-and-3d/">Music &amp; 3D Recipes</a>
         <a class="btn" href="./zh/">切换中文指南</a>
@@ -252,6 +474,7 @@ export function renderSite(sanitized, outDir) {
     <h2>Live Public Prompt-Orchestration Model Pricing (${sanitized.model_count} Models)</h2>
     <p style="color:var(--muted)">Catalog updated: <code>${esc(sanitized.catalog_updated_at)}</code></p>
     ${modelTableHtml(sanitized, false)}
+    ${benchmarkTablesHtml(benchmarks, false)}
 
     <h2>Open-Source Multimodal Companions &amp; Live Ecosystem Integrations</h2>
     <div class="grid">
@@ -259,7 +482,7 @@ export function renderSite(sanitized, outDir) {
       <div class="card"><h3>Official Dify Marketplace</h3><p>Install <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> directly from Dify Marketplace to orchestrate multimodal prompts with retries and model failover.</p></div>
       <div class="card"><h3>DeepChat Native Support</h3><p>Merged into <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> as a built-in provider — select Ainestra Cloud with zero manual endpoint setup.</p></div>
     </div>
-    <pre><code># ComfyUI Custom Nodes (5 nodes + 3 drag-and-drop workflows)
+    <pre><code># ComfyUI Custom Nodes v1.1.0 (7 nodes: LLM+429 failover, Image, Video, Music, 3D + 5 drag-and-drop workflows)
 git clone https://github.com/AthrunChen/comfyui-ainestra-nodes.git
 
 # MCP Server for Image / Video / Music / 3D (Multi-Arch GHCR Docker or npx)
@@ -292,6 +515,7 @@ npx -y github:AthrunChen/toonflow-media-bridge</code></pre>
 
     <h2>编剧/分镜提示词模型公开实时报价（共 ${sanitized.model_count} 款）</h2>
     ${modelTableHtml(sanitized, true)}
+    ${benchmarkTablesHtml(benchmarks, true)}
   `;
 
   const vidImgBody = `
@@ -393,8 +617,53 @@ curl -s -X POST https://api.ainestracloud.com/v1/videos \\
     })
   );
 
-  const lastmod = sanitized.catalog_updated_at.slice(0, 10) || "2026-12-25";
-  const urls = [`${SITE_URL}/`, `${SITE_URL}/zh/`, `${SITE_URL}/video-and-image/`, `${SITE_URL}/music-and-3d/`];
+  const datasetLd = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Ainestra Cloud Multimodal Route & Storyboard Orchestration Cost Benchmark Dataset",
+    description:
+      "Reproducible live zero-credential verification of Image, Async Video, Music, and 3D API routes alongside 10-episode short-drama storyboard LLM prompt-cache cost curves.",
+    url: `${SITE_URL}/benchmarks/`,
+    license: "https://opensource.org/licenses/MIT",
+    dateModified: benchmarks.measured_at_utc,
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}/data/live-benchmarks.json` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}/data/public-pricing.json` },
+    ],
+  };
+
+  const benchBody = `
+    <section class="hero">
+      <h1>Live Multimodal Route &amp; Storyboard Cost Benchmarks</h1>
+      <p>Automated zero-credential verification across Image, Async Video Estimate/Submit, Music (Suno/FlowMusic), and 3D (Tripo/Hitem3D) endpoints paired with reproducible 10-episode short-drama prompt-cache orchestration cost curves (<a href="../data/live-benchmarks.json"><code>live-benchmarks.json</code></a>).</p>
+      <div class="cta">
+        <a class="btn primary" href="${AINESTRA_HOME}">Get Unified Multimodal Key</a>
+        <a class="btn" href="../data/live-benchmarks.json">Download Benchmark JSON</a>
+      </div>
+    </section>
+    ${benchmarkTablesHtml(benchmarks, false)}
+    <h2>Reproduce Locally</h2>
+    <pre><code>git clone ${REPO_URL}.git
+cd multimodal-ai-workflow-playbook
+npm run benchmark   # Live 7-endpoint multimodal route probes + storyboard cost refresh
+npm test            # Offline deterministic unit tests</code></pre>
+  `;
+
+  fs.writeFileSync(
+    path.join(outDir, "benchmarks", "index.html"),
+    pageHtml({
+      title: "Live Multimodal Route & Storyboard Cost Benchmarks — Playbook",
+      description: "Reproducible live probes across Image, Async Video, Music, and 3D routes plus short-drama prompt-cache cost curves.",
+      canonical: `${SITE_URL}/benchmarks/`,
+      lang: "en",
+      jsonLd: datasetLd,
+      bodyHtml: benchBody,
+      prefix: "..",
+    })
+  );
+
+  const lastmod = (benchmarks.measured_at_utc || sanitized.catalog_updated_at).slice(0, 10) || "2026-12-26";
+  const urls = [`${SITE_URL}/`, `${SITE_URL}/zh/`, `${SITE_URL}/benchmarks/`, `${SITE_URL}/video-and-image/`, `${SITE_URL}/music-and-3d/`];
   fs.writeFileSync(
     path.join(outDir, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -412,6 +681,8 @@ curl -s -X POST https://api.ainestracloud.com/v1/videos \\
       "## Playbook Pages",
       `- [English Playbook](${SITE_URL}/)`,
       `- [Chinese Playbook](${SITE_URL}/zh/)`,
+      `- [Live Multimodal Benchmarks](${SITE_URL}/benchmarks/)`,
+      `- [Machine-Readable Benchmark JSON](${SITE_URL}/data/live-benchmarks.json)`,
       `- [Image & Video Recipes](${SITE_URL}/video-and-image/)`,
       `- [Music & 3D Pipelines](${SITE_URL}/music-and-3d/)`,
       `- [GitHub Repo](${REPO_URL})`,

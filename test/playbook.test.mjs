@@ -6,15 +6,18 @@ import test from "node:test";
 import {
   computeContentHash,
   computePollingSchedule,
+  computeStoryboardCostMatrix,
+  renderMarkdownBenchmarkSection,
   renderMarkdownTextCatalog,
   renderSite,
   replaceMarkedSection,
+  sanitizeBenchmarkReport,
   sanitizePublicPricing,
 } from "../scripts/lib.mjs";
 
 const FIXTURE = {
   data: {
-    price_catalog_updated_at: "2026-12-24T16:06:46Z",
+    price_catalog_updated_at: "2026-12-26T07:46:46Z",
     public_anchor_groups: [{ id: 10, name: "internal-group-hidden" }],
     models: [
       {
@@ -39,6 +42,36 @@ const FIXTURE = {
   },
 };
 
+const BENCH_FIXTURE = {
+  schema_version: 2,
+  measured_at_utc: "2026-12-26T09:40:00.000Z",
+  catalog_updated_at: "2026-12-26T07:46:46Z",
+  multimodal_probes: [
+    {
+      id: "image_generations",
+      lane: "Image Generation",
+      method: "POST",
+      endpoint: "/v1/images/generations",
+      expected_status: 401,
+      observed_status: 401,
+      pass: true,
+      median_ms: 150,
+      note: "ok",
+    },
+    {
+      id: "threed_generations",
+      lane: "Async 3D Mesh",
+      method: "POST",
+      endpoint: "/v1/3d/generations",
+      expected_status: 401,
+      observed_status: 401,
+      pass: true,
+      median_ms: 140,
+      note: "ok",
+    },
+  ],
+};
+
 test("sanitizePublicPricing allowlists strictly public fields and strips group labels", () => {
   const clean = sanitizePublicPricing(FIXTURE);
   assert.equal(clean.model_count, 2);
@@ -59,13 +92,34 @@ test("computePollingSchedule caps interval and bounds total elapsed time", () =>
   assert.ok(sched[sched.length - 1].elapsed_sec <= 120);
 });
 
-test("renderMarkdownTextCatalog and replaceMarkedSection output deterministic EN/ZH sections", () => {
+test("computeStoryboardCostMatrix proves cache savings for 10-episode short-drama orchestration", () => {
+  const clean = sanitizePublicPricing(FIXTURE);
+  const matrix = computeStoryboardCostMatrix(clean);
+  assert.equal(matrix.length, 2);
+  for (const row of matrix) {
+    assert.ok(row.without_cache_cny > row.with_cache_cny);
+    assert.ok(row.cache_savings_pct > 50);
+  }
+});
+
+test("renderMarkdownTextCatalog and renderMarkdownBenchmarkSection output deterministic EN/ZH sections", () => {
   const clean = sanitizePublicPricing(FIXTURE);
   const en = renderMarkdownTextCatalog(clean, "en");
   const zh = renderMarkdownTextCatalog(clean, "zh");
   assert.match(en, /`deepseek-v4-pro`/);
   assert.match(zh, /公开目录更新时间/);
   assert.equal(computeContentHash(clean).length, 16);
+
+  const bench = sanitizeBenchmarkReport({
+    ...BENCH_FIXTURE,
+    storyboard_cost_matrix: computeStoryboardCostMatrix(clean),
+  });
+  const benEn = renderMarkdownBenchmarkSection(bench, "en");
+  const benZh = renderMarkdownBenchmarkSection(bench, "zh");
+  assert.match(benEn, /2\/2 PASS/);
+  assert.match(benEn, /`POST \/v1\/3d\/generations`/);
+  assert.match(benZh, /10 集短剧分镜编排成本基准/);
+
   const out = replaceMarkedSection(
     "A\n<!-- LIVE_PRICING_START -->\nOLD\n<!-- LIVE_PRICING_END -->\nB",
     "<!-- LIVE_PRICING_START -->",
@@ -76,16 +130,23 @@ test("renderMarkdownTextCatalog and replaceMarkedSection output deterministic EN
   assert.match(out, /`gpt-5\.6-sol`/);
 });
 
-test("renderSite emits complete multimodal GitHub Pages mirror with valid JSON-LD", () => {
+test("renderSite emits complete multimodal GitHub Pages benchmark mirror with Dataset JSON-LD", () => {
   const clean = sanitizePublicPricing(FIXTURE);
+  const bench = sanitizeBenchmarkReport({
+    ...BENCH_FIXTURE,
+    storyboard_cost_matrix: computeStoryboardCostMatrix(clean),
+  });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mm-playbook-"));
   try {
-    renderSite(clean, tmp);
+    renderSite(clean, tmp, bench);
     for (const rel of [
       "index.html",
       "zh/index.html",
+      "benchmarks/index.html",
       "video-and-image/index.html",
       "music-and-3d/index.html",
+      "data/public-pricing.json",
+      "data/live-benchmarks.json",
       "sitemap.xml",
       "robots.txt",
       "llms.txt",
@@ -93,11 +154,13 @@ test("renderSite emits complete multimodal GitHub Pages mirror with valid JSON-L
     ]) {
       assert.equal(fs.existsSync(path.join(tmp, rel)), true, `Missing ${rel}`);
     }
-    const html = fs.readFileSync(path.join(tmp, "index.html"), "utf8");
-    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const benchHtml = fs.readFileSync(path.join(tmp, "benchmarks/index.html"), "utf8");
+    const m = benchHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(m);
-    assert.equal(JSON.parse(m[1])["@type"], "FAQPage");
-    assert.equal(html.includes("hidden"), false);
+    assert.equal(JSON.parse(m[1])["@type"], "Dataset");
+    assert.equal(benchHtml.includes("hidden"), false);
+    assert.match(fs.readFileSync(path.join(tmp, "sitemap.xml"), "utf8"), /\/benchmarks\//);
+    assert.match(fs.readFileSync(path.join(tmp, "llms.txt"), "utf8"), /live-benchmarks\.json/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

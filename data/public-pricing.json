@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_endpoint": "https://api.ainestracloud.com/api/v1/pricing/public",
-  "catalog_updated_at": "2026-12-24T16:06:46.922126754Z",
+  "catalog_updated_at": "2026-12-26T07:46:46.902388287Z",
   "model_count": 8,
   "models": [
     {

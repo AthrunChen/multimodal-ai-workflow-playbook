@@ -1,20 +1,22 @@
 {
   "name": "multimodal-ai-workflow-playbook",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
   "type": "module",
-  "description": "Living bilingual Multimodal AI API Playbook & GitHub Pages mirror: Image, Async Video, Music, and 3D generation architectures, polling patterns, aspect-ratio recipes, and live public model pricing.",
+  "description": "Reproducible live benchmark site & bilingual Multimodal AI Playbook: Image, Async Video, Music, and 3D route verification, storyboard orchestration cost curves, polling schedules, and ComfyUI/MCP workflows.",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
+    "benchmark": "node scripts/benchmark.mjs",
     "refresh": "node scripts/refresh.mjs",
-    "build": "node scripts/refresh.mjs --from-file data/public-pricing.json",
+    "build": "node scripts/refresh.mjs --from-file data/public-pricing.json --benchmarks-file data/live-benchmarks.json",
     "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "multimodal-ai",
+    "multimodal-benchmark",
     "ai-video-api",
     "ai-image-api",
     "ai-music-api",
