@@ -1,7 +1,8 @@
 # 多模态 AI API 实战工作流手册（生图 · 视频 · 音乐 · 3D 中文版）
 
 > **在线网页版**：[https://athrunchen.github.io/multimodal-ai-workflow-playbook/zh/](https://athrunchen.github.io/multimodal-ai-workflow-playbook/zh/)  
-> **官方多模态文档**：[生图文档](https://docs.ainestracloud.com/images/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [视频文档](https://docs.ainestracloud.com/videos/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [音乐文档](https://docs.ainestracloud.com/music/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [3D 文档](https://docs.ainestracloud.com/threed/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)
+> **官方多模态文档**：[生图文档](https://docs.ainestracloud.com/images/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [视频文档](https://docs.ainestracloud.com/videos/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [音乐文档](https://docs.ainestracloud.com/music/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [3D 文档](https://docs.ainestracloud.com/threed/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)  
+> **多模态模型横评**：[Seedance 2.5 vs Veo 3.1](https://ainestracloud.com/zh-hans/compare/seedance-2-5-vs-veo-3-1/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [Seedance 2.5 vs Kling 4](https://ainestracloud.com/zh-hans/compare/seedance-2-5-vs-kling-4/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [Nano Banana 3 vs GPT Image 2.6](https://ainestracloud.com/zh-hans/compare/nano-banana-3-vs-gpt-image-2-6/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)
 
 ---
 
@@ -30,19 +31,19 @@
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> 实测时间（UTC）：`2026-12-27T05:40:14.707Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
+> 实测时间（UTC）：`2026-12-27T10:41:58.474Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
 
 ### 多模态 7 端点实时路由验证（零凭据可复现）
 
 | 模态通道 | 方法与路径 | 预期 | 实测 | 中位 RTT | 结果 |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 798 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 390 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 323 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 356 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 354 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 366 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 339 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 720 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 348 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 325 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 301 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 305 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 336 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 315 ms | **PASS** |
 
 ### 10 集短剧分镜编排成本基准（5M 新输入 + 1M 输出 + 20M 角色圣经缓存读）
 

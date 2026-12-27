@@ -35,19 +35,19 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Measured (UTC): `2026-12-27T05:40:14.707Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
+> Measured (UTC): `2026-12-27T10:41:58.474Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
 
 ### Live 7-Endpoint Multimodal Route Verification (Zero-Auth Reproducible)
 
 | Multimodal Lane | Method & Endpoint | Expected | Observed | Median RTT | Result |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 798 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 390 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 323 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 356 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 354 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 366 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 339 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 720 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 348 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 325 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 301 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 305 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 336 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 315 ms | **PASS** |
 
 ### 10-Episode Short-Drama Storyboard Orchestration Cost (5M Input + 1M Output + 20M Cached Bible)
 
@@ -72,12 +72,12 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 ### 1. Image Generation & Editing (Sync + Async)
 - **Sync OpenAI-compatible**: `POST https://api.ainestracloud.com/v1/images/generations` & `/v1/images/edits` for rapid previewing and ComfyUI `IMAGE` tensors ([Image Docs](https://docs.ainestracloud.com/images/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)).
-- **Batch Storyboards**: Persist a deterministic SHA-256 prompt manifest locally so interrupted runs skip completed panels and never pay twice.
+- **Batch Storyboards**: Persist a deterministic SHA-256 prompt manifest locally so interrupted runs skip completed panels and never pay twice ([Nano Banana 3 vs GPT Image 2.6 comparison](https://ainestracloud.com/compare/nano-banana-3-vs-gpt-image-2-6/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)).
 
 ### 2. Async Video Generation with Pre-Flight Cost Estimation
 - **Step 1 — Quote**: `POST https://api.ainestracloud.com/v1/videos/estimate` validates model, duration, resolution, and aspect ratio before incurring spend ([Video Docs](https://docs.ainestracloud.com/videos/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)).
 - **Step 2 — Submit & Persist**: `POST https://api.ainestracloud.com/v1/videos` and immediately save the returned `id` to disk before polling.
-- **Step 3 — Capped Backoff Polling**: Poll `GET /v1/videos/{id}` starting at `4s` with `1.6x` backoff capped at `20s` until `completed` or terminal error.
+- **Step 3 — Capped Backoff Polling**: Poll `GET /v1/videos/{id}` starting at `4s` with `1.6x` backoff capped at `20s` until `completed` or terminal error (model comparisons: [Seedance 2.5 vs Veo 3.1](https://ainestracloud.com/compare/seedance-2-5-vs-veo-3-1/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook) · [Seedance 2.5 vs Kling 4](https://ainestracloud.com/compare/seedance-2-5-vs-kling-4/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)).
 
 ### 3. AI Music & 3D Asset Generation
 - **Music**: Pair LLM structured lyric/BPM/mood specs with async soundtrack rendering ([Music Docs](https://docs.ainestracloud.com/music/overview/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)).

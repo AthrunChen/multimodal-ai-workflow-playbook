@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at_utc": "2026-12-27T05:40:14.707Z",
+  "measured_at_utc": "2026-12-27T10:41:58.474Z",
   "catalog_updated_at": "2026-12-26T07:56:05.931925447Z",
   "methodology": {
     "route_probes": "Zero-credential HTTPS probes (2 samples each) verifying live edge reachability and native auth gates across Image, Async Video Estimate, Async Video Submit, Async Music, and Async 3D endpoints.",
@@ -17,7 +17,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 798,
+      "median_ms": 720,
       "note": "Unauthenticated edge TLS health check"
     },
     {
@@ -28,7 +28,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 390,
+      "median_ms": 348,
       "note": "Live public pricing catalog feed"
     },
     {
@@ -39,7 +39,7 @@
       "expected_status": 401,
       "observed_status": 401,
       "pass": true,
-      "median_ms": 323,
+      "median_ms": 325,
       "note": "OpenAI-compatible Image API route verified (401 without key)"
     },
     {
@@ -50,7 +50,7 @@
       "expected_status": 401,
       "observed_status": 401,
       "pass": true,
-      "median_ms": 356,
+      "median_ms": 301,
       "note": "Pre-flight video cost quote route verified (401 without key)"
     },
     {
@@ -61,7 +61,7 @@
       "expected_status": 401,
       "observed_status": 401,
       "pass": true,
-      "median_ms": 354,
+      "median_ms": 305,
       "note": "Async video job submission route verified (401 without key)"
     },
     {
@@ -72,7 +72,7 @@
       "expected_status": 401,
       "observed_status": 401,
       "pass": true,
-      "median_ms": 366,
+      "median_ms": 336,
       "note": "Async music generation route verified (401 without key)"
     },
     {
@@ -83,7 +83,7 @@
       "expected_status": 401,
       "observed_status": 401,
       "pass": true,
-      "median_ms": 339,
+      "median_ms": 315,
       "note": "Async 3D mesh generation route verified (401 without key)"
     }
   ],
