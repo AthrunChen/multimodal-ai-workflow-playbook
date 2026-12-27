@@ -35,19 +35,19 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Measured (UTC): `2026-12-26T22:39:34.755Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
+> Measured (UTC): `2026-12-27T05:40:14.707Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
 
 ### Live 7-Endpoint Multimodal Route Verification (Zero-Auth Reproducible)
 
 | Multimodal Lane | Method & Endpoint | Expected | Observed | Median RTT | Result |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 606 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 293 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 296 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 288 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 290 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 288 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 277 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 798 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 390 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 323 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 356 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 354 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 366 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 339 ms | **PASS** |
 
 ### 10-Episode Short-Drama Storyboard Orchestration Cost (5M Input + 1M Output + 20M Cached Bible)
 
@@ -96,10 +96,10 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 ---
 
-## Live Official Ecosystem Integrations (16 Official Upstream Merges)
+## Live Official Ecosystem Integrations (19 Official Upstream Merges · 430K+★)
 
 - **[Official Global MCP Registry (5 Live)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + [ToolSDK MCP Registry (`#2480`/`#2489`)](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480) + 5/5 Multi-Arch GHCR Docker**: `ainestra-multimodal-mcp v1.4.0` (SSRF-hardened, Rated A, 10 tools), `hyperframes-ai-assets v1.2.0` (listed on [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets)), `toonflow-media-bridge`, `prompt-cache-radar` & `mcp-tool-token-budget` — runnable via `npx`, `.mcpb`, or `docker run --rm -i ghcr.io/athrunchen/<repo>:latest`.
-- **Native Upstream Integrations & Workflow Marketplaces**: Merged upstream in [Claw Code (194K★)](https://github.com/ultraworkers/claw-code/pull/4120), [Fabric (45K★)](https://github.com/danielmiessler/Fabric/pull/2497), [ModelScope FunClip (6.7K★)](https://github.com/modelscope/FunClip/pull/281), [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), and [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra) — plus 1-click pipelines in [ComfyUI `v1.1.1`](https://github.com/AthrunChen/comfyui-ainestra-nodes) and [n8n `v1.1.0`](https://github.com/AthrunChen/n8n-nodes-ainestra).
+- **Native Upstream Integrations & Workflow Marketplaces**: Merged upstream in [Claw Code (194K★)](https://github.com/ultraworkers/claw-code/pull/4120), [MoneyPrinterTurbo (150.9K★)](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003), [Fabric (45K★)](https://github.com/danielmiessler/Fabric/pull/2497), [ComfyUI-Manager (17.2K★)](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804), [ModelScope FunClip (6.7K★)](https://github.com/modelscope/FunClip/pull/281), [OpenConnector (6.5K★, 10 async multimodal actions)](https://github.com/oomol-lab/open-connector/pull/1227), [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), and [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra) — plus 1-click pipelines in [ComfyUI `v1.1.1`](https://github.com/AthrunChen/comfyui-ainestra-nodes) & [n8n `v1.1.0`](https://github.com/AthrunChen/n8n-nodes-ainestra) and full catalog on [ainestracloud.com/ecosystem/](https://ainestracloud.com/ecosystem/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook).
 
 ---
 

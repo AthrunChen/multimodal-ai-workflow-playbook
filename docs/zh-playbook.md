@@ -30,19 +30,19 @@
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> 实测时间（UTC）：`2026-12-26T22:39:34.755Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
+> 实测时间（UTC）：`2026-12-27T05:40:14.707Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
 
 ### 多模态 7 端点实时路由验证（零凭据可复现）
 
 | 模态通道 | 方法与路径 | 预期 | 实测 | 中位 RTT | 结果 |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 606 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 293 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 296 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 288 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 290 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 288 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 277 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 798 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 390 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 323 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 356 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 354 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 366 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 339 ms | **PASS** |
 
 ### 10 集短剧分镜编排成本基准（5M 新输入 + 1M 输出 + 20M 角色圣经缓存读）
 
@@ -68,7 +68,7 @@
 1. **先估价再提交**：先调用 `POST /v1/videos/estimate` 验证参数和预估费用，避免画幅/分辨率填错导致无效消耗。
 2. **先落盘 task_id 再轮询**：`POST /v1/videos` 返回任务 ID 后立即写入本地 `manifest.json`，再按 4s 起步、1.6 倍指数退避、上限 20s 轮询 `GET /v1/videos/{id}`。
 3. **工具链开箱即用**：
-   - ComfyUI 用户直接克隆 [`AthrunChen/comfyui-ainestra-nodes`（v1.1.1 安全加固版）](https://github.com/AthrunChen/comfyui-ainestra-nodes)；
-   - AI 短剧创作者直跑 `npx -y github:AthrunChen/toonflow-media-bridge`；
+   - ComfyUI 用户直接在官方 **ComfyUI-Manager（#3804 已合入）** 一键搜索安装 [`AthrunChen/comfyui-ainestra-nodes`（v1.1.1 安全加固版）](https://github.com/AthrunChen/comfyui-ainestra-nodes)；
+   - AI 短剧创作者直跑 `npx -y github:AthrunChen/toonflow-media-bridge` 或在 [MoneyPrinterTurbo（150.9K★，#2003 已合入）](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003) / [OpenConnector（6.5K★，#1227 已合入）](https://github.com/oomol-lab/open-connector/pull/1227) 直接调用；
    - Agent 开发者直连 [全球官方 MCP Registry（5 项在架）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen)、[Glama A 级 `ainestra-multimodal-mcp v1.4.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)、[ToolSDK MCP Registry（#2480/#2489）](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480) 或一行容器直跑 `docker run --rm -i ghcr.io/athrunchen/ainestra-multimodal-mcp:latest`（5/5 多架构 GHCR 镜像全覆盖）；
-   - 官方生态与主流应用（16 项上游合入）：已合入 [Claw Code（194K★）](https://github.com/ultraworkers/claw-code/pull/4120)、[Fabric（45K★）](https://github.com/danielmiessler/Fabric/pull/2497)、[阿里魔搭 FunClip（6.7K★）](https://github.com/modelscope/FunClip/pull/281)、[Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 与 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)。
+   - 官方生态与主流应用（19 项上游合入 · 430K+★）：已合入 [Claw Code（194K★）](https://github.com/ultraworkers/claw-code/pull/4120)、[MoneyPrinterTurbo（150.9K★）](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003)、[Fabric（45K★）](https://github.com/danielmiessler/Fabric/pull/2497)、[ComfyUI-Manager（17.2K★）](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804)、[阿里魔搭 FunClip（6.7K★）](https://github.com/modelscope/FunClip/pull/281)、[OpenConnector（6.5K★）](https://github.com/oomol-lab/open-connector/pull/1227)、[Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 与 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)，完整清单见 [Ainestra Cloud 生态中心](https://ainestracloud.com/zh-hans/ecosystem/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)。
