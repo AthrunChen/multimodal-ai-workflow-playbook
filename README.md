@@ -35,19 +35,19 @@ An open-source, daily-refreshed multimodal engineering handbook for creators, Co
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Measured (UTC): `2026-12-27T10:41:58.474Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
+> Measured (UTC): `2026-12-27T17:38:37.289Z` · Live Multimodal Route Probes: **7/7 PASS** · Reproduce via `npm run benchmark`.
 
 ### Live 7-Endpoint Multimodal Route Verification (Zero-Auth Reproducible)
 
 | Multimodal Lane | Method & Endpoint | Expected | Observed | Median RTT | Result |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 720 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 348 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 325 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 301 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 305 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 336 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 315 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 781 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 322 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 326 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 317 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 288 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 301 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 291 ms | **PASS** |
 
 ### 10-Episode Short-Drama Storyboard Orchestration Cost (5M Input + 1M Output + 20M Cached Bible)
 
