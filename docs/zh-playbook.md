@@ -31,19 +31,19 @@
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> 实测时间（UTC）：`2026-12-28T00:47:11.254Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
+> 实测时间（UTC）：`2026-12-28T03:44:51.162Z`｜多模态路由探活：**7/7 PASS**｜复现命令：`npm run benchmark`。
 
 ### 多模态 7 端点实时路由验证（零凭据可复现）
 
 | 模态通道 | 方法与路径 | 预期 | 实测 | 中位 RTT | 结果 |
 | --- | --- | :---: | :---: | :---: | :---: |
-| **Edge Health** | `GET /health` | `200` | `200` | 794 ms | **PASS** |
-| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 407 ms | **PASS** |
-| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 339 ms | **PASS** |
-| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 315 ms | **PASS** |
-| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 304 ms | **PASS** |
-| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 301 ms | **PASS** |
-| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 285 ms | **PASS** |
+| **Edge Health** | `GET /health` | `200` | `200` | 666 ms | **PASS** |
+| **Public Pricing JSON** | `GET /api/v1/pricing/public` | `200` | `200` | 313 ms | **PASS** |
+| **Image Generation** | `POST /v1/images/generations` | `401` | `401` | 297 ms | **PASS** |
+| **Async Video Estimate** | `POST /v1/videos/estimate` | `401` | `401` | 285 ms | **PASS** |
+| **Async Video Submit** | `POST /v1/videos` | `401` | `401` | 317 ms | **PASS** |
+| **Async Music (Suno/FlowMusic)** | `POST /v1/music/generations` | `401` | `401` | 279 ms | **PASS** |
+| **Async 3D Mesh (Tripo/Hitem3D)** | `POST /v1/3d/generations` | `401` | `401` | 289 ms | **PASS** |
 
 ### 10 集短剧分镜编排成本基准（5M 新输入 + 1M 输出 + 20M 角色圣经缓存读）
 
@@ -72,4 +72,4 @@
    - ComfyUI 用户直接在官方 **ComfyUI-Manager（#3804 已合入）** 一键搜索安装 [`AthrunChen/comfyui-ainestra-nodes`（v1.1.1 安全加固版）](https://github.com/AthrunChen/comfyui-ainestra-nodes)；
    - AI 短剧创作者直跑 `npx -y github:AthrunChen/toonflow-media-bridge` 或在 [MoneyPrinterTurbo（150.9K★，#2003 已合入）](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003) / [OpenConnector（6.5K★，#1227 已合入）](https://github.com/oomol-lab/open-connector/pull/1227) 直接调用；
    - Agent 开发者直连 [全球官方 MCP Registry（5 项在架）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen)、[Glama A 级 `ainestra-multimodal-mcp v1.4.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)、[ToolSDK MCP Registry（#2480/#2489）](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480) 或一行容器直跑 `docker run --rm -i ghcr.io/athrunchen/ainestra-multimodal-mcp:latest`（5/5 多架构 GHCR 镜像全覆盖）；
-   - 官方生态与主流应用（20 项上游合入 · 502.5K★）：已合入 [Claw Code（194K★）](https://github.com/ultraworkers/claw-code/pull/4120)、[MoneyPrinterTurbo（150.9K★）](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003)、[中国独立开发者（63K★）](https://github.com/1c7/chinese-independent-developer/pull/2729)、[Fabric（45K★）](https://github.com/danielmiessler/Fabric/pull/2497)、[ComfyUI-Manager（17.2K★）](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804)、[阿里魔搭 FunClip（6.7K★）](https://github.com/modelscope/FunClip/pull/281)、[OpenConnector（6.5K★）](https://github.com/oomol-lab/open-connector/pull/1227)、[Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 与 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)，配套 [Hermes 插件 `v1.0.1`](https://github.com/AthrunChen/hermes-provider-ainestra)（`#177076` `VERIFIED+LGTM`）、[SillyTavern 1.20+ 扩展 `v1.0.0`](https://github.com/AthrunChen/sillytavern-ainestra-cloud) 与 [Pipecat 实时语音/多模态 PR（#7728）](https://github.com/pipecat-ai/pipecat/pull/7728)，完整清单见 [Ainestra Cloud 生态中心](https://ainestracloud.com/zh-hans/ecosystem/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)。
+   - 官方生态与主流应用（24 项上游合入 · 847.7K★）：已合入 [Hermes Agent（276.7K★，#177076，`hermes plugins install ainestra`）](https://github.com/NousResearch/hermes-agent/pull/177076)、[Claw Code（194K★）](https://github.com/ultraworkers/claw-code/pull/4120)、[MoneyPrinterTurbo（150.9K★）](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003)、[gpt4free（67.3K★）](https://github.com/xtekky/gpt4free/pull/3702)、[中国独立开发者（63K★）](https://github.com/1c7/chinese-independent-developer/pull/2729)、[Fabric（45K★）](https://github.com/danielmiessler/Fabric/pull/2497)、[ComfyUI-Manager（17.2K★）](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804)、[阿里魔搭 FunClip（6.7K★）](https://github.com/modelscope/FunClip/pull/281)、[OpenConnector（6.5K★）](https://github.com/oomol-lab/open-connector/pull/1227)、**Dify 官方市场双插件**（[`athrunchen/ainestra v1.2.0`](https://marketplace.dify.ai/plugins/athrunchen/ainestra) + [`athrunchen/ainestra_multimodal`](https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal)）与 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)，配套 [SillyTavern 1.20+ 扩展 `v1.0.0`](https://github.com/AthrunChen/sillytavern-ainestra-cloud) 与 [Pipecat 实时语音/多模态 PR（#7728）](https://github.com/pipecat-ai/pipecat/pull/7728)，完整清单见 [Ainestra Cloud 生态中心](https://ainestracloud.com/zh-hans/ecosystem/?utm_source=github&utm_medium=oss&utm_campaign=multimodal-ai-workflow-playbook)。
